@@ -8,11 +8,11 @@
   "category": [
     "dev"
   ],
-  "cover": "media/01.jpg",
-  "order": 16,
+  "cover": "media/14.jpg",
+  "order": 2,
   "heroPortrait": true,
   "appStoreUrl": "https://apps.apple.com/kr/app/id6840417142",
   "credit": [
-    { "role": "Team", "name": "오디세이" }
+    { "role": "Work by", "name": "Team 오디세이" }
   ]
 }

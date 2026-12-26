@@ -1,3 +1,1 @@
-Product Photography / Coursework
-
-The JBL GO 4 photographed on a picnic mat. I chose an orange mat so the black speaker would stand out, and made the shadows crisp, like sunlight on a clear day.
+A coursework assignment shooting product photography for the JBL GO 4 speaker, set on a picnic mat. An orange mat was chosen so the black speaker would stand out, and the shadows were kept crisp, like sunlight on a clear day.

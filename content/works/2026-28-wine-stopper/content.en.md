@@ -1,3 +1,1 @@
-Product Photography / Coursework
-
-A wine stopper photographed on a white background, worked so that the textures of metal, wood, and rubber each read clearly.
+A coursework assignment shooting a clean cutout shot of a wine stopper. Photographed on a white background so the different textures of metal, wood, and rubber each read clearly.

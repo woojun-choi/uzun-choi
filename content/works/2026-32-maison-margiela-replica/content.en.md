@@ -1,11 +1,3 @@
-AI Image / Coursework
+An AI image assignment based on Maison Margiela's REPLICA fragrances. Drawing on the place and time written on each label, generative AI was used to create a scene unfolding there. Composed of three images: Beach Walk, By the Fireplace, and Under the Stars.
 
-The label of each REPLICA fragrance names a place and a time. I used generative AI to create a scene unfolding in that place.
-
-1. Beach Walk
-
-2. By the Fireplace
-
-3. Under the Stars
-
-This is a class assignment and is not affiliated with the brand.
+A coursework assignment, not affiliated with the brand.

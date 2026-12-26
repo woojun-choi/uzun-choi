@@ -6,7 +6,7 @@
 
 촬영, 영상, 디자인, 개발을 넘나드는 크리에이터 UZUN(최우준)의 포트폴리오 사이트입니다. 매체보다 본질에 집중하고, 정해진 스타일보다 매 프로젝트에 맞는 표현을 찾습니다.
 
-사진 시리즈와 브랜드 촬영, 단편영화와 AI 영상, 브랜드 아이덴티티와 매거진, 직접 기획하고 개발한 한글 웹게임까지 30여 개의 작업을 담았습니다. 사이트 역시 그 작업 중 하나로, Figma에서 디자인하고 Next.js로 직접 구현했습니다.
+사진 시리즈와 브랜드 촬영, 단편영화와 AI 영상, 브랜드 아이덴티티와 매거진, 직접 기획하고 개발한 한글 웹게임과 iOS 앱, 전시까지 40여 개의 작업을 담았습니다. 사이트 역시 그 작업 중 하나로, Figma에서 디자인하고 Next.js로 직접 구현했습니다.
 
 UZUN is a creator working across photography, film, design, and development — focusing on essence over medium, and seeking the right expression for each project rather than a fixed style. This repository is the source of that portfolio, designed in Figma and built by hand.
 

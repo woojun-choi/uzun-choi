@@ -1,3 +1,1 @@
-Product Photography / Coursework
-
-The Godox iT32, a compact flash. To keep the black product from sinking into the dark background, light spreading from behind it reveals its shape.
+A coursework assignment shooting product photography for the Godox iT32, a compact flash. Light spreading from behind the product reveals its shape, keeping the black body from sinking into the dark background.

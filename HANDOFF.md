@@ -2,14 +2,16 @@
 
 ## 2026-12-26 — 인스타 게시물을 Works에 추가, 최종 17개 (커밋됨, 푸시 전)
 
-**지금 상태**: `~/dev/uzunchoi-instagram`(순서·캡션 기준은 `관리툴/posts.json`)의 게시물을 하나씩 Works에 추가. 최종 17개, `2026-21-still-life` ~ `2026-37-eungdaphara-exhibition`. 폴더 번호는 사용자 요청으로 그리드 순서대로 올라감(order 1 = 21번 … order 17 = 37번. 기존 작업은 반대로 클수록 앞), 순서는 사용자가 준 노션 목록 기준. 기존 31개는 폴더명 그대로, order만 +17. 국문은 인스타 캡션 그대로(제목 줄·분류 줄·해시태그·"프로필 링크" 문구만 제외), 영문은 새로 번역. 조명·AI 사진은 인스타용 크롭본이 아니라 원본(긴 변 4000px로 축소)을 사용.
-- 영상 3개(diapo, 108, 공 좀요!)는 새 meta 필드 `videoFiles`로 재생. 파일은 `public/works-video/<slug>/`, 공 좀요!만 재압축. 영상이 첫 장인 diapo는 영상 첫 프레임을 커버로 씀.
-- 분류도 노션 목록대로 맞춤. 전시 작업(Open Studio, 캡스톤 전시)용으로 `display` 분류를 새로 만들어 Works 메뉴의 EDITORIAL과 DEV 사이에 DISPLAY 추가(`lib/works.ts`, `WorksGrid.tsx`).
+**지금 상태**: `~/dev/uzunchoi-instagram`(순서·캡션 기준은 `관리툴/posts.json`)의 게시물을 하나씩 Works에 추가. 최종 17개, `2026-21-still-life` ~ `2026-37-eungdaphara-exhibition`. 순서는 사용자가 준 노션 목록을 최신순으로 뒤집은 것(order 1 = 37번 캡스톤 디자인 … order 17 = 21번 Still Life). 기존 작업과 같이 폴더 번호가 클수록 앞. 기존 31개는 폴더명 그대로, order만 +17. 국문·영문 설명은 인스타 캡션을 바탕으로 기존 작업의 문체(~다/명사형, 이어진 문단, 영문 분류 줄 없음)에 맞춰 다시 다듬음. 크레딧도 기존 방식(팀 작업은 "Work by / Team …", 혼자 한 작업은 생략). 조명·AI 사진은 인스타용 크롭본이 아니라 원본(긴 변 4000px로 축소)을 사용.
+- 영상 3개: 공 좀요!는 새 meta 필드 `videoFiles`로 하단 플레이어, diapo·108은 `videoSlides`로 사진 자리에서 무음 자동 반복(`components/LoopVideo.tsx`, 화면에 보일 때만 내려받아 재생, 동작 줄이기 설정이면 정지 화면). Works 그리드에서 마우스를 올리면 diapo·공 좀요!만 재생(`videoSlides`는 커버 이미지에 걸린 영상만 호버 재생, 108은 사용자 요청으로 제외). 사용자가 용량을 너무 줄이지 말라고 해서 diapo·108은 재압축 안 함. 파일은 `public/works-video/<slug>/`, 공 좀요!만 재압축. 영상이 첫 장인 diapo는 영상 첫 프레임을 커버로 씀.
+- 분류도 노션 목록대로 맞춤. 단 108은 사용자 요청으로 `editorial`만. 전시 작업(Open Studio, 캡스톤 전시)용으로 `display` 분류를 새로 만들어 Works 메뉴의 EDITORIAL과 DEV 사이에 DISPLAY 추가(`lib/works.ts`, `WorksGrid.tsx`).
 - 내용 점검용 비공개 아티팩트: https://claude.ai/artifact/BrKNRfAnbwaqvDAhbqRMga (사용자가 "결과 복사"로 붙여넣으면 반영).
-- 사용자 요청으로 웹 포트폴리오·조명실기·Godox iT32-2는 뺌(원본은 인스타 폴더에 있음). 캡스톤 전시 1·2는 하나로 합침(사진 25장, 글은 두 캡션을 이어 붙임). iT32-1은 제목을 "Godox iT32"로 변경. JBL GO 4 - 3은 제목을 "Picnic"으로 변경.
+- 사용자 요청으로 웹 포트폴리오·조명실기·Godox iT32-2는 뺌(원본은 인스타 폴더에 있음). 캡스톤 전시 1·2는 하나로 합침(사진 25장, 글은 두 캡션을 이어 붙임). iT32-1은 제목을 "Godox iT32"로 변경. JBL GO 4 - 3은 제목을 "Picnic"으로 변경. 캡스톤 전시 제목은 "캡스톤 디자인", 레플리카는 "REPLICA". Works 표지만 캡스톤 디자인 14번, 응답하라 14번, Open Studio 11번 사진(상세 순서는 그대로).
 - 소리꽃병풍은 인스타에 안 올리기로 한 것이라 제외.
 
-**남은 일**: 사용자 확인 후 main 병합·푸시(브랜치 `works-instagram-2026-12`에 커밋. 푸시하면 배포되므로 인스타 예약분 12/26~12/31보다 먼저 공개될 수 있음). Open Studio·Wine Stopper는 밝은 사진 위 흰 제목이 잘 안 보임(11-10 항목의 미결 문제와 동일). 응답하라 팀원 개인 이름은 없어서 크레딧은 "Team 오디세이"만.
+- diapo는 App Store 출시(2026-11-24, id6838309767) 확인 후 `appStoreUrl`과 출시 문구 추가. 루트 README의 작업 수(40여 개)와 `docs/images/works.jpg` 캡처 갱신. `next build` 통과.
+
+**남은 일**: 새 작업은 홈 히어로에 아직 없음(노출할지 미정). 영상 자동 재생은 Chrome만 확인, Safari·실기기 미확인. 사용자 확인 후 main 병합·푸시(브랜치 `works-instagram-2026-12`에 커밋. 푸시하면 배포되므로 인스타 예약분 12/26~12/31보다 먼저 공개될 수 있음). Open Studio·Wine Stopper는 밝은 사진 위 흰 제목이 잘 안 보임(11-10 항목의 미결 문제와 동일). 응답하라 팀원 개인 이름은 없어서 크레딧은 "Work by Team 오디세이"만.
 
 **검증 방법**: `npm run dev -- -p 3100` 후 `/works`와 새 상세 17개. 데스크톱 1440·모바일 390에서 오류·가로 넘침 없음, 영상 메타데이터 로드 확인. `npx tsc --noEmit` 통과.
 

@@ -9,6 +9,11 @@
     "editorial"
   ],
   "cover": "media/01.jpg",
-  "order": 7,
-  "heroPortrait": true
+  "order": 11,
+  "heroPortrait": true,
+  "credit": [
+    { "role": "Photo by", "name": "UZUN" },
+    { "role": "Editorial by", "name": "UZUN" },
+    { "role": "Special Thanks to", "name": "참여해 주신 스물두 분" }
+  ]
 }

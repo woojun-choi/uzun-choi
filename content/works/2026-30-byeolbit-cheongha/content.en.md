@@ -1,3 +1,1 @@
-Product Photography / Coursework
-
-Byeolbit Cheongha, a Korean rice wine. I lit it from behind so the clear bottle and liquor look bright and transparent, and matched the background to the blue of the label.
+A coursework assignment shooting product photography for Byeolbit Cheongha, a Korean rice wine. Lit from behind so the clear bottle and liquor look bright and transparent, with the background matched to the blue of the label.

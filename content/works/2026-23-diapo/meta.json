@@ -9,9 +9,10 @@
     "dev"
   ],
   "cover": "media/01.jpg",
-  "order": 3,
+  "order": 15,
   "heroPortrait": true,
-  "videoFiles": [
-    "/works-video/2026-23-diapo/01.mp4"
-  ]
+  "appStoreUrl": "https://apps.apple.com/kr/app/id6838309767",
+  "videoSlides": {
+    "media/01.jpg": "/works-video/2026-23-diapo/01.mp4"
+  }
 }

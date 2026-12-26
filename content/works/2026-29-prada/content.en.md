@@ -1,3 +1,1 @@
-Product Photography / Coursework
-
-A practice in photographing metal products, shot to bring out the reflections on the surface and the engraved logo.
+A coursework assignment in photographing metal, featuring a PRADA product. Shot to bring out the reflections on the surface and the engraved logo.

@@ -1,5 +1,1 @@
-Product Photography / Coursework
-
-Mootal's octopus-shaped gua sha massager. I pictured an early evening after work, freshly washed and easing the body at leisure.
-
-In the studio, I placed branches in front of the light to create low sunlight and shadows coming through a window.
+A coursework assignment shooting product photography for Mootal's octopus-shaped gua sha massager. The concept pictures an early evening after work, freshly washed and easing the body at leisure. In the studio, branches were placed in front of the light to create low sunlight and shadows coming through a window.

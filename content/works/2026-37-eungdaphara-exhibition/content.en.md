@@ -1,11 +1,3 @@
-Exhibition / Coursework
+A capstone design exhibition presenting 응답하라, an app that asks families one question a day. Tablets on the table let visitors open a question from their family and answer it themselves, and on the screen they could draw the question of the day like a claw machine.
 
-We presented 응답하라, an app that asks families one question a day, at the capstone design exhibition.
-
-Tablets on the table let visitors try the app right away. We put posters and family photos on the wall and decorated with Christmas props for the end of the year. On the screen, visitors could draw the question of the day like a claw machine.
-
-A record of the people who visited the 응답하라 exhibition and the props in the space.
-
-On the tablets, visitors could open a question from their family and answer it themselves.
-
-Thank you to everyone who came.
+Posters and family photos covered the wall, and Christmas props dressed the space for the end of the year. The visitors and the props were documented in photographs.
