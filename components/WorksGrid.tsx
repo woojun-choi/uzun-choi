@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { WorkCategory, WorkMeta } from "@/lib/works";
+import LoopVideo from "./LoopVideo";
 import { useSwipe } from "@/lib/useSwipe";
 
 const FULL_SIZE_THUMBNAIL_SLUGS = new Set([
@@ -26,12 +27,17 @@ const TAGS: { label: string; value: WorkCategory | "ALL" }[] = [
   { label: "DEV", value: "dev" },
 ];
 
+// A slide clip plays on hover only when it belongs to the cover image itself.
+const hoverVideo = (work: WorkMeta) =>
+  work.videoSlides?.[work.cover] ?? work.videoFiles?.[0];
+
 export default function WorksGrid({
   works,
 }: {
   works: (WorkMeta & { coverUrl: string })[];
 }) {
   const [active, setActive] = useState<WorkCategory | "ALL">("ALL");
+  const [hovered, setHovered] = useState<string | null>(null);
   const [tagSlide, setTagSlide] = useState(0);
   const tagRailRef = useRef<HTMLDivElement>(null);
 
@@ -102,6 +108,8 @@ export default function WorksGrid({
             <Link
               key={work.slug}
               href={`/works/${work.slug}`}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(work.slug)}
+              onPointerLeave={() => setHovered(null)}
               className="group relative aspect-[284.4/457.5] w-full overflow-hidden bg-white/5 transition-transform duration-300 ease-out md:hover:scale-[0.94]"
             >
               <Image
@@ -115,6 +123,14 @@ export default function WorksGrid({
                 }
                 className="object-cover"
               />
+              {/* Mounted only while hovered, so the grid never downloads clips up
+                  front; the cover shows through until the first frame is ready. */}
+              {hovered === work.slug && hoverVideo(work) && (
+                <LoopVideo
+                  src={hoverVideo(work)!}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
               <div className="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
                 <p className="absolute top-[1.04167vw] right-[1.04167vw] text-[1.041667vw] text-white/60">
                   {work.year}

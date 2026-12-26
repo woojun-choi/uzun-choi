@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import LoopVideo from "./LoopVideo";
 import ScrollNav from "./ScrollNav";
 import type { WorkMeta } from "@/lib/works";
 import { useSwipe } from "@/lib/useSwipe";
@@ -116,6 +117,11 @@ export default function WorkDetail({
     return `${url.slice(0, idx)}/detail${url.slice(idx)}`;
   };
 
+  // meta.videoSlides: a media image that stands in for a clip. The image keeps
+  // its slot (order, counter, preload) and doubles as the video's poster.
+  const slideVideo = (url: string) =>
+    work.videoSlides?.[url.slice(`/works-media/${work.slug}/`.length)];
+
   const heroMedia = work.heroMedia?.length ? resolveMedia(work.heroMedia) : media;
   const heroTotal = heroMedia.length;
   const heroArrowsDisabled = heroTotal <= 1;
@@ -200,6 +206,11 @@ export default function WorkDetail({
     setIsZoomed(false);
   };
 
+  const heroUrl = heroMedia[heroIndex];
+  const heroVideo = heroUrl && slideVideo(heroUrl);
+  const heroClassName = `absolute top-0 left-[2.5641vw] h-[133.3333vw] w-[87.6923vw] cursor-zoom-in md:left-[7.109375vw] md:h-[44.565679vw] md:w-[79.166667vw] ${heroPortrait ? "object-contain" : "object-cover"}`;
+  const lightboxVideo = lightbox !== null && media[lightbox] ? slideVideo(media[lightbox]) : undefined;
+
   return (
     <main className="bg-[#0c0c0c] pt-[21.79487vw] text-white md:pt-[7.291667vw]">
       {/* Carousel — fixed-size box (1520x855.66 @1920 baseline; 342x520 @390
@@ -210,18 +221,27 @@ export default function WorkDetail({
         ref={heroCarouselRef}
         className="relative mx-auto h-[147.6923vw] w-[92.8205vw] md:h-[46.354167vw] md:w-[93.385417vw]"
       >
-        {heroTotal > 0 && (
+        {heroVideo && (
+          <LoopVideo
+            key={heroVideo}
+            src={heroVideo}
+            poster={toDisplayUrl(heroUrl)}
+            onClick={() => openLightbox(media.indexOf(heroUrl))}
+            className={heroClassName}
+          />
+        )}
+        {heroTotal > 0 && !heroVideo && (
           // eslint-disable-next-line @next/next/no-img-element -- fixed box, orientation-aware fit
           <img
-            src={toDisplayUrl(heroMedia[heroIndex])}
+            src={toDisplayUrl(heroUrl)}
             alt={work.title.ko}
-            onClick={() => openLightbox(media.indexOf(heroMedia[heroIndex]))}
+            onClick={() => openLightbox(media.indexOf(heroUrl))}
             onLoad={(e) => {
               if (work.heroPortrait === undefined) {
                 setHeroPortrait(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth);
               }
             }}
-            className={`absolute top-0 left-[2.5641vw] h-[133.3333vw] w-[87.6923vw] cursor-zoom-in md:left-[7.109375vw] md:h-[44.565679vw] md:w-[79.166667vw] ${heroPortrait ? "object-contain" : "object-cover"}`}
+            className={heroClassName}
           />
         )}
 
@@ -346,8 +366,12 @@ export default function WorkDetail({
                   className="relative w-full cursor-zoom-in"
                   onClick={() => openLightbox(i)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- full natural height, no crop */}
-                  <img src={toDisplayUrl(src)} alt="" className="block w-full" loading="lazy" />
+                  {slideVideo(src) ? (
+                    <LoopVideo src={slideVideo(src)!} poster={toDisplayUrl(src)} className="block w-full" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element -- full natural height, no crop
+                    <img src={toDisplayUrl(src)} alt="" className="block w-full" loading="lazy" />
+                  )}
                 </div>
               );
             })}
@@ -428,7 +452,16 @@ export default function WorkDetail({
             />
           </button>
 
-          {isZoomed ? (
+          {lightboxVideo ? (
+            <div className="flex h-[80vh] w-[80vw] items-center justify-center">
+              <LoopVideo
+                key={lightboxVideo}
+                src={lightboxVideo}
+                poster={toDisplayUrl(media[lightbox])}
+                className="h-full w-full object-contain"
+              />
+            </div>
+          ) : isZoomed ? (
             <div className="max-h-[90vh] max-w-[90vw] overflow-auto">
               {/* eslint-disable-next-line @next/next/no-img-element -- native size, scrollable zoom */}
               <img

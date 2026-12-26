@@ -18,6 +18,7 @@ export type WorkMeta = {
   credit?: WorkCredit[];
   videoUrl?: string;
   videoFiles?: string[];
+  videoSlides?: Record<string, string>;
   siteUrl?: string;
   appStoreUrl?: string;
   featured?: boolean;

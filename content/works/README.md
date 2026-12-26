@@ -46,6 +46,7 @@ content/works/<slug>/
 | `credit` | `{role, name}[]` | 상세 CREDIT 섹션. 비어 있으면 섹션을 숨김 (혼자 한 작업이면 생략) |
 | `videoUrl` | string | YouTube 링크. 상세 페이지에 임베드 |
 | `videoFiles` | string[] | 직접 재생할 mp4 경로. 파일은 `public/works-video/<slug>/`에 두고 `/works-video/<slug>/01.mp4`처럼 쓴다 |
+| `videoSlides` | `{이미지: mp4}` | 사진 자리에 넣는 짧은 무음 반복 영상. 예: `{ "media/11.jpg": "/works-video/<slug>/11.mp4" }`. 이미지는 영상 첫 프레임을 뽑아 `media/`에 두면 그 순서에 영상이 나온다 |
 | `siteUrl` | string | 상세 설명 아래 "Play" 링크 |
 | `appStoreUrl` | string | 상세 설명 아래 "App Store" 링크 |
 | `featured` | boolean | 홈 히어로 캐러셀(데스크톱)에 노출 |
@@ -55,6 +56,8 @@ content/works/<slug>/
 | `heroPortrait` | boolean | 히어로를 잘라내지 않고 맞춤(`object-contain`)으로 표시. 없으면 이미지 비율로 자동 판별 (아래 주의 참고) |
 | `stackedMedia` | string[] | 상세 하단 스택 갤러리에 고정으로 보일 이미지 |
 | `stackedPinned` + `stackedRandomPool` / `stackedRandomCount` | string[] / number | 스택 갤러리를 "고정 몇 장 + 풀에서 무작위 몇 장"으로 구성. `stackedMedia`보다 우선 |
+
+Works 그리드에서 마우스를 올리면 영상이 소리 없이 재생된다. `videoSlides`는 `cover` 이미지에 걸린 영상만 해당하고, 없으면 `videoFiles`의 첫 영상이 재생된다.
 
 스택 갤러리는 `media/` 이미지가 8장을 넘을 때만 나온다. 아무 필드도 없으면 슬러그 기준 고정 랜덤으로 최대 7장을 고른다. 전체 타입은 [`lib/works.ts`](../../lib/works.ts)의 `WorkMeta`.
 
