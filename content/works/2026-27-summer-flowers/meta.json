@@ -1,0 +1,14 @@
+{
+  "slug": "2026-27-summer-flowers",
+  "title": {
+    "ko": "여름꽃",
+    "en": "Summer Flowers"
+  },
+  "year": 2026,
+  "category": [
+    "editorial"
+  ],
+  "cover": "media/01.jpg",
+  "order": 7,
+  "heroPortrait": true
+}

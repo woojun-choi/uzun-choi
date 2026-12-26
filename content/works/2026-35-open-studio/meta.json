@@ -1,0 +1,13 @@
+{
+  "slug": "2026-35-open-studio",
+  "title": {
+    "ko": "Open Studio",
+    "en": "Open Studio"
+  },
+  "year": 2026,
+  "category": [
+    "display"
+  ],
+  "cover": "media/01.jpg",
+  "order": 15
+}

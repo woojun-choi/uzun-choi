@@ -1,0 +1,14 @@
+{
+  "slug": "2026-29-prada",
+  "title": {
+    "ko": "PRADA",
+    "en": "PRADA"
+  },
+  "year": 2026,
+  "category": [
+    "photo"
+  ],
+  "cover": "media/01.jpg",
+  "order": 9,
+  "heroPortrait": true
+}

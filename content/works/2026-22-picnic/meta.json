@@ -1,0 +1,13 @@
+{
+  "slug": "2026-22-picnic",
+  "title": {
+    "ko": "Picnic",
+    "en": "Picnic"
+  },
+  "year": 2026,
+  "category": [
+    "photo"
+  ],
+  "cover": "media/01.jpg",
+  "order": 2
+}

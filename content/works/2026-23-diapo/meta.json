@@ -1,0 +1,17 @@
+{
+  "slug": "2026-23-diapo",
+  "title": {
+    "ko": "diapo",
+    "en": "diapo"
+  },
+  "year": 2026,
+  "category": [
+    "dev"
+  ],
+  "cover": "media/01.jpg",
+  "order": 3,
+  "heroPortrait": true,
+  "videoFiles": [
+    "/works-video/2026-23-diapo/01.mp4"
+  ]
+}

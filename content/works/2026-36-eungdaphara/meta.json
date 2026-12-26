@@ -1,0 +1,18 @@
+{
+  "slug": "2026-36-eungdaphara",
+  "title": {
+    "ko": "응답하라",
+    "en": "응답하라"
+  },
+  "year": 2026,
+  "category": [
+    "dev"
+  ],
+  "cover": "media/01.jpg",
+  "order": 16,
+  "heroPortrait": true,
+  "appStoreUrl": "https://apps.apple.com/kr/app/id6840417142",
+  "credit": [
+    { "role": "Team", "name": "오디세이" }
+  ]
+}

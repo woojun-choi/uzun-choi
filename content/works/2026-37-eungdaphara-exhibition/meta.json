@@ -1,0 +1,16 @@
+{
+  "slug": "2026-37-eungdaphara-exhibition",
+  "title": {
+    "ko": "캡스톤 디자인(1), 응답하라 전시",
+    "en": "캡스톤 디자인(1), 응답하라 전시"
+  },
+  "year": 2026,
+  "category": [
+    "display"
+  ],
+  "cover": "media/01.jpg",
+  "order": 17,
+  "credit": [
+    { "role": "Team", "name": "오디세이" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "2026-25-108",
+  "title": {
+    "ko": "108",
+    "en": "108"
+  },
+  "year": 2026,
+  "category": [
+    "editorial",
+    "photo"
+  ],
+  "cover": "media/01.jpg",
+  "order": 5,
+  "heroPortrait": true,
+  "videoFiles": [
+    "/works-video/2026-25-108/11.mp4"
+  ]
+}
