@@ -335,7 +335,7 @@ export default function WorkDetail({
             subset (in original order) shows on every load. Section itself
             (and the video embed inside it) still renders on videoUrl alone,
             for works with a video but a small media folder. */}
-        {(showStacked || work.videoUrl) && (
+        {(showStacked || work.videoUrl || work.videoFiles?.length) && (
           <div className="flex flex-col gap-[6.25vw]">
             <Divider />
             {stackedMedia.map((src) => {
@@ -351,6 +351,16 @@ export default function WorkDetail({
                 </div>
               );
             })}
+            {work.videoFiles?.map((src) => (
+              <video
+                key={src}
+                src={src}
+                controls
+                playsInline
+                preload="metadata"
+                className="mx-auto block max-h-[85vh] max-w-full"
+              />
+            ))}
             {work.videoUrl && (
               <div className="relative aspect-video w-full">
                 <iframe

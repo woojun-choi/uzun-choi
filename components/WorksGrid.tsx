@@ -22,6 +22,7 @@ const TAGS: { label: string; value: WorkCategory | "ALL" }[] = [
   { label: "FILM", value: "film" },
   { label: "DESIGN", value: "design" },
   { label: "EDITORIAL", value: "editorial" },
+  { label: "DISPLAY", value: "display" },
   { label: "DEV", value: "dev" },
 ];
 
@@ -79,7 +80,9 @@ export default function WorksGrid({
       </div>
 
       <div className="mt-[17.94872vw] flex w-full flex-col px-[6.41026vw] pb-[6.92308vw] md:mt-0 md:ml-[4.42708vw] md:w-[94.01042vw] md:flex-row md:px-0 md:pb-[3.125vw]">
-        <nav className="hidden md:sticky md:top-[8.85417vw] md:z-10 md:mr-[-2.447917vw] md:flex md:h-fit md:w-[19.27083vw] md:shrink-0 md:flex-col md:gap-[1.04167vw] md:text-[5.20833vw] md:leading-none md:font-black">
+        {/* Desktop: Figma size (5.20833vw), shrinking only when the viewport is too
+            short for all 7 sticky labels (7 lines + 6 gaps of 0.2em = 8.2em). */}
+        <nav className="hidden md:sticky md:top-[8.85417vw] md:z-10 md:mr-[-2.447917vw] md:flex md:h-fit md:w-[19.27083vw] md:shrink-0 md:flex-col md:gap-[0.2em] md:text-[min(5.20833vw,calc((100vh-10vw)/8.2))] md:leading-none md:font-black">
           {TAGS.map((tag) => (
             <button
               key={tag.value}

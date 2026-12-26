@@ -17,7 +17,7 @@ UZUN is a creator working across photography, film, design, and development — 
 ## 사이트 구성
 
 - **Home** — 대표 작업을 풀스크린으로 넘겨 보는 히어로 캐러셀
-- **Works** — PHOTO · FILM · DESIGN · EDITORIAL · DEV 분류로 거르는 작업 그리드
+- **Works** — PHOTO · FILM · DESIGN · EDITORIAL · DISPLAY · DEV 분류로 거르는 작업 그리드
 - **Work 상세** — 이미지 캐러셀, 확대 라이트박스, 국문·영문 설명, 크레딧, 영상 임베드, 플레이·App Store 링크
 - **About / Contact** — 소개와 이력, 연락처
 

@@ -40,11 +40,12 @@ content/works/<slug>/
 | `slug` | string | 폴더명과 같게 유지 |
 | `title.ko` / `title.en` | string | 작업명. 영문이 정해지지 않았으면 국문과 같은 값 |
 | `year` | number | 작업 연도 |
-| `category` | string[] | `photo` `film` `design` `editorial` `dev` 중 1~2개 |
+| `category` | string[] | `photo` `film` `design` `editorial` `display` `dev` 중 1~2개 |
 | `cover` | string | Works 그리드 대표 이미지 |
 | `order` | number | Works 그리드 정렬 (낮을수록 앞) |
 | `credit` | `{role, name}[]` | 상세 CREDIT 섹션. 비어 있으면 섹션을 숨김 (혼자 한 작업이면 생략) |
 | `videoUrl` | string | YouTube 링크. 상세 페이지에 임베드 |
+| `videoFiles` | string[] | 직접 재생할 mp4 경로. 파일은 `public/works-video/<slug>/`에 두고 `/works-video/<slug>/01.mp4`처럼 쓴다 |
 | `siteUrl` | string | 상세 설명 아래 "Play" 링크 |
 | `appStoreUrl` | string | 상세 설명 아래 "App Store" 링크 |
 | `featured` | boolean | 홈 히어로 캐러셀(데스크톱)에 노출 |

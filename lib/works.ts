@@ -3,7 +3,7 @@ import path from "node:path";
 
 const WORKS_DIR = path.join(process.cwd(), "content", "works");
 
-export type WorkCategory = "photo" | "film" | "design" | "editorial" | "dev";
+export type WorkCategory = "photo" | "film" | "design" | "editorial" | "display" | "dev";
 
 export type WorkCredit = { role: string; name: string };
 
@@ -17,6 +17,7 @@ export type WorkMeta = {
   order: number;
   credit?: WorkCredit[];
   videoUrl?: string;
+  videoFiles?: string[];
   siteUrl?: string;
   appStoreUrl?: string;
   featured?: boolean;
