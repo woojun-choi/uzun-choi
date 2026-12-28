@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { RedSheepScene } from "./redSheep";
 
 const WORKS_DIR = path.join(process.cwd(), "content", "works");
 
@@ -19,6 +20,9 @@ export type WorkMeta = {
   videoUrl?: string;
   videoFiles?: string[];
   videoSlides?: Record<string, string>;
+  graphicSlides?: Record<string, RedSheepScene>;
+  heroGraphic?: RedSheepScene;
+  titleBlend?: boolean;
   siteUrl?: string;
   appStoreUrl?: string;
   featured?: boolean;

@@ -1,11 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import type { WorkCategory, WorkMeta } from "@/lib/works";
 import LoopVideo from "./LoopVideo";
 import { useSwipe } from "@/lib/useSwipe";
+
+// Split out: only works drawn in code need it.
+const RedSheepCanvas = dynamic(() => import("./RedSheepCanvas"), { ssr: false });
 
 const FULL_SIZE_THUMBNAIL_SLUGS = new Set([
   "2026-15-10-pure-freestyle",
@@ -129,6 +133,12 @@ export default function WorksGrid({
                 <LoopVideo
                   src={hoverVideo(work)!}
                   className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+              {hovered === work.slug && work.heroGraphic && (
+                <RedSheepCanvas
+                  scene={work.heroGraphic}
+                  className="absolute inset-0 h-full w-full"
                 />
               )}
               <div className="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">

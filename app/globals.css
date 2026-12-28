@@ -40,3 +40,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* Home hero: over a light slide (data-hero-light), the white header and
+   ScrollNav turn dark. Two carousels are mounted, one per breakpoint, so each
+   query only listens to the one on screen. */
+.hero-chrome {
+  transition: filter 300ms ease 300ms;
+}
+@media (width < 48rem) {
+  body:has(.hero-mobile [data-hero-light]) .hero-chrome {
+    filter: invert(1);
+  }
+}
+@media (width >= 48rem) {
+  body:has(.hero-desktop [data-hero-light]) .hero-chrome {
+    filter: invert(1);
+  }
+}

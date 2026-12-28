@@ -9,12 +9,12 @@
     "photo"
   ],
   "cover": "media/01_1.jpg",
-  "order": 30,
+  "order": 31,
   "heroPortrait": true,
   "credit": [
     { "role": "Photo by", "name": "UZUN" },
     { "role": "Model", "name": "Derrick Kakooza" }
   ],
   "featuredMobile": true,
-  "mobileOrder": 4
+  "mobileOrder": 5
 }

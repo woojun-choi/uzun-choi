@@ -9,6 +9,7 @@ function buildSlides(works: WorkMeta[]): HeroSlide[] {
     title: work.title.ko,
     year: work.year,
     cover: workHeroCoverUrl(work),
+    graphic: work.heroGraphic,
   }));
 
   const dummySlides: HeroSlide[] = Array.from(

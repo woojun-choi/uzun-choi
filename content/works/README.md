@@ -47,6 +47,9 @@ content/works/<slug>/
 | `videoUrl` | string | YouTube 링크. 상세 페이지에 임베드 |
 | `videoFiles` | string[] | 직접 재생할 mp4 경로. 파일은 `public/works-video/<slug>/`에 두고 `/works-video/<slug>/01.mp4`처럼 쓴다 |
 | `videoSlides` | `{이미지: mp4}` | 사진 자리에 넣는 짧은 무음 반복 영상. 예: `{ "media/11.jpg": "/works-video/<slug>/11.mp4" }`. 이미지는 영상 첫 프레임을 뽑아 `media/`에 두면 그 순서에 영상이 나온다 |
+| `graphicSlides` | `{이미지: 장면}` | 사진 자리를 영상 파일 대신 코드로 그린다 (`lib/redSheep.ts`의 `folded`, `alive`). 이미지는 완성된 한 장면을 `media/`에 둔다 |
+| `heroGraphic` | string | 홈 히어로와 Works 그리드 호버에서 `cover` 대신 그릴 장면. 배경이 밝아 홈의 헤더와 넘김 버튼이 어둡게 바뀐다 |
+| `titleBlend` | boolean | 상세 제목을 배경과 반대 밝기로 표시. 밝은 이미지에 흰 제목이 묻힐 때 쓴다 |
 | `siteUrl` | string | 상세 설명 아래 "Play" 링크 |
 | `appStoreUrl` | string | 상세 설명 아래 "App Store" 링크 |
 | `featured` | boolean | 홈 히어로 캐러셀(데스크톱)에 노출 |
@@ -59,7 +62,7 @@ content/works/<slug>/
 
 Works 그리드에서 마우스를 올리면 영상이 소리 없이 재생된다. `videoSlides`는 `cover` 이미지에 걸린 영상만 해당하고, 없으면 `videoFiles`의 첫 영상이 재생된다.
 
-스택 갤러리는 `media/` 이미지가 8장을 넘을 때만 나온다. 아무 필드도 없으면 슬러그 기준 고정 랜덤으로 최대 7장을 고른다. 전체 타입은 [`lib/works.ts`](../../lib/works.ts)의 `WorkMeta`.
+스택 갤러리는 `media/` 이미지가 8장을 넘거나 `stackedMedia`를 지정했을 때 나온다. 아무 필드도 없으면 슬러그 기준 고정 랜덤으로 최대 7장을 고른다. 전체 타입은 [`lib/works.ts`](../../lib/works.ts)의 `WorkMeta`.
 
 ## 주의할 점
 

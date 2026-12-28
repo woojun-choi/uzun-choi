@@ -1,0 +1,32 @@
+{
+  "slug": "2026-38-red-sheep",
+  "title": {
+    "ko": "붉은 양",
+    "en": "Red Sheep"
+  },
+  "year": 2027,
+  "category": [
+    "design"
+  ],
+  "cover": "media/04.jpg",
+  "order": 1,
+  "featured": true,
+  "featuredMobile": true,
+  "mobileOrder": 1,
+  "heroGraphic": "folded",
+  "titleBlend": true,
+  "graphicSlides": {
+    "media/01.jpg": "folded",
+    "media/03.jpg": "alive"
+  },
+  "heroMedia": [
+    "media/01.jpg",
+    "media/03.jpg",
+    "media/04.jpg",
+    "media/05.jpg"
+  ],
+  "stackedMedia": [
+    "media/03.jpg",
+    "media/02.jpg"
+  ]
+}

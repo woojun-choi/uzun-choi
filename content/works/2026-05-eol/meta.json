@@ -9,7 +9,7 @@
     "photo"
   ],
   "cover": "media/01_1.jpg",
-  "order": 33,
+  "order": 34,
   "featured": true,
   "heroPortrait": true,
   "credit": [
@@ -17,5 +17,5 @@
     { "role": "Model", "name": "E-OL" }
   ],
   "featuredMobile": true,
-  "mobileOrder": 8
+  "mobileOrder": 9
 }

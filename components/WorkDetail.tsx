@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import LoopVideo from "./LoopVideo";
 import ScrollNav from "./ScrollNav";
 import type { WorkMeta } from "@/lib/works";
 import { useSwipe } from "@/lib/useSwipe";
+
+// Split out: only works with meta.graphicSlides need it.
+const RedSheepCanvas = dynamic(() => import("./RedSheepCanvas"), { ssr: false });
 
 function Divider() {
   return <div className="h-[2px] w-full bg-white/60 md:h-px" />;
@@ -122,6 +126,10 @@ export default function WorkDetail({
   const slideVideo = (url: string) =>
     work.videoSlides?.[url.slice(`/works-media/${work.slug}/`.length)];
 
+  // meta.graphicSlides: same idea, but the slot is drawn in code (no file).
+  const slideGraphic = (url: string) =>
+    work.graphicSlides?.[url.slice(`/works-media/${work.slug}/`.length)];
+
   const heroMedia = work.heroMedia?.length ? resolveMedia(work.heroMedia) : media;
   const heroTotal = heroMedia.length;
   const heroArrowsDisabled = heroTotal <= 1;
@@ -151,7 +159,7 @@ export default function WorkDetail({
 
   const total = media.length;
   const pad = (zeroBased: number) => String(zeroBased + 1).padStart(2, "0");
-  const showStacked = total > 8;
+  const showStacked = total > 8 || Boolean(work.stackedMedia?.length);
   const stackedMedia = showStacked
     ? stackedPinned.length || stackedPool.length
       ? [...stackedPinned, ...stackedPicks]
@@ -208,7 +216,9 @@ export default function WorkDetail({
 
   const heroUrl = heroMedia[heroIndex];
   const heroVideo = heroUrl && slideVideo(heroUrl);
+  const heroGraphic = heroUrl && slideGraphic(heroUrl);
   const heroClassName = `absolute top-0 left-[2.5641vw] h-[133.3333vw] w-[87.6923vw] cursor-zoom-in md:left-[7.109375vw] md:h-[44.565679vw] md:w-[79.166667vw] ${heroPortrait ? "object-contain" : "object-cover"}`;
+  const lightboxGraphic = lightbox !== null && media[lightbox] ? slideGraphic(media[lightbox]) : undefined;
   const lightboxVideo = lightbox !== null && media[lightbox] ? slideVideo(media[lightbox]) : undefined;
 
   return (
@@ -230,7 +240,15 @@ export default function WorkDetail({
             className={heroClassName}
           />
         )}
-        {heroTotal > 0 && !heroVideo && (
+        {heroGraphic && (
+          <RedSheepCanvas
+            key={heroGraphic}
+            scene={heroGraphic}
+            onClick={() => openLightbox(media.indexOf(heroUrl))}
+            className={heroClassName}
+          />
+        )}
+        {heroTotal > 0 && !heroVideo && !heroGraphic && (
           // eslint-disable-next-line @next/next/no-img-element -- fixed box, orientation-aware fit
           <img
             src={toDisplayUrl(heroUrl)}
@@ -246,7 +264,7 @@ export default function WorkDetail({
         )}
 
         <div
-          className={`absolute top-[141.0256vw] left-[3.33333vw] flex max-w-[65vw] flex-col items-end gap-[0.84vw] md:max-w-none md:flex-row md:items-start md:top-auto md:bottom-[4.010417vw] md:left-0 md:gap-[0.416667vw] ${titleWraps ? "translate-y-[5px] md:translate-y-0" : ""}`}
+          className={`absolute top-[141.0256vw] left-[3.33333vw] flex max-w-[65vw] flex-col items-end gap-[0.84vw] md:max-w-none md:flex-row md:items-start md:top-auto md:bottom-[4.010417vw] md:left-0 md:gap-[0.416667vw] ${titleWraps ? "translate-y-[5px] md:translate-y-0" : ""} ${work.titleBlend ? "mix-blend-difference" : ""}`}
         >
           <h1
             ref={titleRef}
@@ -366,7 +384,9 @@ export default function WorkDetail({
                   className="relative w-full cursor-zoom-in"
                   onClick={() => openLightbox(i)}
                 >
-                  {slideVideo(src) ? (
+                  {slideGraphic(src) ? (
+                    <RedSheepCanvas scene={slideGraphic(src)!} className="block aspect-video w-full" />
+                  ) : slideVideo(src) ? (
                     <LoopVideo src={slideVideo(src)!} poster={toDisplayUrl(src)} className="block w-full" />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element -- full natural height, no crop
@@ -452,7 +472,13 @@ export default function WorkDetail({
             />
           </button>
 
-          {lightboxVideo ? (
+          {lightboxGraphic ? (
+            <RedSheepCanvas
+              key={lightboxGraphic}
+              scene={lightboxGraphic}
+              className="aspect-[1080/1920] max-h-[80vh] w-[min(80vw,45vh)] md:aspect-video md:w-[min(80vw,142.222vh)]"
+            />
+          ) : lightboxVideo ? (
             <div className="flex h-[80vh] w-[80vw] items-center justify-center">
               <LoopVideo
                 key={lightboxVideo}

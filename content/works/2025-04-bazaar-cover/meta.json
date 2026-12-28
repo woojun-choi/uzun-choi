@@ -9,12 +9,12 @@
     "photo"
   ],
   "cover": "media/01_lighting-magazine-jimin5.jpg",
-  "order": 40,
+  "order": 41,
   "heroPortrait": true,
   "credit": [
     { "role": "Photo by", "name": "UZUN" },
     { "role": "Model", "name": "옥지민" }
   ],
   "featuredMobile": true,
-  "mobileOrder": 9
+  "mobileOrder": 10
 }

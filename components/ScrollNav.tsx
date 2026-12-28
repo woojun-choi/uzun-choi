@@ -18,7 +18,7 @@ export default function ScrollNav({
 }) {
   return (
     <div
-      className={`flex items-center gap-[1px] text-white ${className}`}
+      className={`hero-chrome flex items-center gap-[1px] text-white ${className}`}
       style={{ opacity: disabled ? 0.3 : 1 }}
     >
       <div className="flex w-[7.47872vw] flex-col items-center font-normal md:w-[2.08333vw]">
