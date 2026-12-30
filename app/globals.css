@@ -47,6 +47,11 @@ body {
 .hero-chrome {
   transition: filter 300ms ease 300ms;
 }
+/* The menu overlay is dark, so an open menu always wants the white header. */
+.hero-chrome[data-menu-open] {
+  filter: none !important;
+  transition-delay: 0s;
+}
 @media (width < 48rem) {
   body:has(.hero-mobile [data-hero-light]) .hero-chrome {
     filter: invert(1);
@@ -55,5 +60,73 @@ body {
 @media (width >= 48rem) {
   body:has(.hero-desktop [data-hero-light]) .hero-chrome {
     filter: invert(1);
+  }
+}
+
+/* Menu icon: = → - → + → one full turn → X (1.5s, and back the same way).
+   Three overlapping moves, each on its own property so they can overlap and so
+   a click mid-way simply turns back from wherever it is:
+     1. the two bars meet          (translate of each bar)
+     2. the second one makes the + (rotate of the second bar)
+     3. the + turns 360° + 45°     (rotate of the whole icon)
+   Each starts before the previous one has settled. The negative second value
+   in the curves is a short pull the other way (about 9° before the turn), so
+   each move feels drawn back and let go; none overshoots at the end. Steeper
+   curves make the turn strobe: it peaks near 22° per frame at 60fps. */
+.menu-icon {
+  --h: 2.25385vw;
+  --w: 6.54385vw;
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  transition:
+    rotate 950ms cubic-bezier(0.55, -0.2, 0.2, 1) 0ms,
+    width 400ms cubic-bezier(0.65, 0, 0.15, 1) 1000ms;
+}
+.menu-icon > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: #f3f3f3;
+  transition:
+    rotate 400ms cubic-bezier(0.6, -0.25, 0.2, 1) 720ms,
+    translate 500ms cubic-bezier(0.65, 0, 0.1, 1) 1000ms;
+}
+.menu-icon > span + span {
+  top: auto;
+  bottom: 0;
+}
+.menu-icon[data-open] {
+  /* Mobile only: the X is wider than the = . */
+  --w: 8.46154vw;
+  rotate: 405deg;
+  transition:
+    rotate 1050ms cubic-bezier(0.55, -0.2, 0.2, 1) 450ms,
+    width 340ms cubic-bezier(0.7, 0, 0.2, 1) 0ms;
+}
+.menu-icon[data-open] > span {
+  translate: 0 calc((var(--h) - 2px) / 2);
+  transition:
+    rotate 380ms cubic-bezier(0.6, -0.25, 0.2, 1) 180ms,
+    translate 340ms cubic-bezier(0.6, -0.8, 0.2, 1) 0ms;
+}
+.menu-icon[data-open] > span + span {
+  translate: 0 calc((var(--h) - 2px) / -2);
+  rotate: 90deg;
+}
+@media (width >= 48rem) {
+  .menu-icon,
+  .menu-icon[data-open] {
+    --h: 0.625vw;
+    --w: 1.82292vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon,
+  .menu-icon > span {
+    transition: none !important;
   }
 }

@@ -20,8 +20,8 @@ export default function MenuOverlay({
 }) {
   return (
     <div
-      className={`fixed inset-0 z-40 bg-[rgba(12,12,12,0.6)] backdrop-blur-sm transition-opacity duration-300 ${
-        open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      className={`fixed inset-0 z-40 bg-[rgba(12,12,12,0.6)] backdrop-blur-sm transition-opacity duration-500 ease-[cubic-bezier(0.65,0,0.2,1)] ${
+        open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none delay-150"
       }`}
       aria-hidden={!open}
     >
@@ -34,10 +34,12 @@ export default function MenuOverlay({
               onClick={onClose}
               style={{
                 transitionDelay: open
-                  ? `${i * 80}ms`
-                  : `${(NAV_ITEMS.length - 1 - i) * 60}ms`,
+                  ? `${120 + i * 90}ms`
+                  : `${(NAV_ITEMS.length - 1 - i) * 50}ms`,
+                // Leaving is quicker, so the words are gone before the backdrop is.
+                transitionDuration: open ? "900ms" : "450ms",
               }}
-              className={`group relative text-right font-bold text-[17.94872vw] leading-none text-white transition-all duration-500 ease-out md:text-[clamp(3rem,7vw,6.875rem)] ${
+              className={`group relative text-right font-bold text-[17.94872vw] leading-none text-white transition-[translate,opacity] ease-[cubic-bezier(0.68,0,0.12,1)] md:text-[clamp(3rem,7vw,6.875rem)] ${
                 open ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"
               }`}
             >
