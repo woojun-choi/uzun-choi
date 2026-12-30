@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +34,90 @@ const TAGS: { label: string; value: WorkCategory | "ALL" }[] = [
 // A slide clip plays on hover only when it belongs to the cover image itself.
 const hoverVideo = (work: WorkMeta) =>
   work.videoSlides?.[work.cover] ?? work.videoFiles?.[0];
+
+type Tag = WorkCategory | "ALL";
+
+/** Desktop category list. Folded, it shows only the current category; pointing
+    at it drops the rest down from behind that label. Everything moves by
+    transform from the first row, so the grid beside it never shifts. */
+function CategoryNav({ active, onSelect }: { active: Tag; onSelect: (tag: Tag) => void }) {
+  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  // A short grace period, so brushing past the edge doesn't fold it.
+  const hideSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
+  };
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // Touch has no hover to end, so a tap elsewhere folds the list.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Categories"
+      onPointerEnter={(e) => e.pointerType === "mouse" && show()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
+      onFocus={(e) => e.target.matches(":focus-visible") && show()}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && hideSoon()}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      style={{ height: open ? `${TAGS.length * 1.2 - 0.2}em` : "1em" }}
+      className="hidden md:sticky md:top-[8.85417vw] md:z-10 md:mr-[-2.447917vw] md:block md:w-[19.27083vw] md:shrink-0 md:text-[min(5.20833vw,calc((100vh-10vw)/8.2))] md:leading-none md:font-black"
+    >
+      {TAGS.map((tag, i) => {
+        const current = active === tag.value;
+        const shown = open || current;
+        return (
+          <button
+            key={tag.value}
+            type="button"
+            aria-pressed={current}
+            onClick={(e) => {
+              // First tap on touch only unfolds; a mouse has unfolded it already.
+              if (!open) return show();
+              onSelect(tag.value);
+              if ((e.nativeEvent as PointerEvent).pointerType === "touch") setOpen(false);
+            }}
+            style={{
+              // Focusable at once when unfolding; hidden only after folding ends.
+              transitionProperty: open ? "translate, opacity" : "translate, opacity, visibility",
+              translate: `0 ${open ? i * 1.2 : 0}em`,
+              transitionDelay: `${open ? i * 22 : (TAGS.length - 1 - i) * 14}ms`,
+              transitionDuration: open ? "620ms" : "440ms",
+            }}
+            className={`absolute top-0 left-0 text-left whitespace-nowrap ease-[cubic-bezier(0.32,0,0,1)] motion-reduce:!duration-0 motion-reduce:!delay-0 ${
+              shown ? "visible opacity-100" : "invisible opacity-0"
+            } ${current ? "z-10" : ""}`}
+          >
+            {/* Own element: hovering must not wait for the unfolding delay above. */}
+            <span
+              className={`block transition-opacity duration-200 hover:opacity-100 ${
+                current ? "opacity-100" : "opacity-30"
+              }`}
+            >
+              {tag.label}
+            </span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function WorksGrid({
   works,
@@ -92,20 +176,7 @@ export default function WorksGrid({
       <div className="mt-[17.94872vw] flex w-full flex-col px-[6.41026vw] pb-[6.92308vw] md:mt-0 md:ml-[4.42708vw] md:w-[94.01042vw] md:flex-row md:px-0 md:pb-[3.125vw]">
         {/* Desktop: Figma size (5.20833vw), shrinking only when the viewport is too
             short for all 7 sticky labels (7 lines + 6 gaps of 0.2em = 8.2em). */}
-        <nav className="hidden md:sticky md:top-[8.85417vw] md:z-10 md:mr-[-2.447917vw] md:flex md:h-fit md:w-[19.27083vw] md:shrink-0 md:flex-col md:gap-[0.2em] md:text-[min(5.20833vw,calc((100vh-10vw)/8.2))] md:leading-none md:font-black">
-          {TAGS.map((tag) => (
-            <button
-              key={tag.value}
-              type="button"
-              onClick={() => setActive(tag.value)}
-              className={`text-left whitespace-nowrap transition-opacity hover:opacity-100 ${
-                active === tag.value ? "opacity-100" : "opacity-30"
-              }`}
-            >
-              {tag.label}
-            </button>
-          ))}
-        </nav>
+        <CategoryNav active={active} onSelect={setActive} />
 
         <div className="grid grid-cols-2 gap-[1.92308vw] content-start md:flex-1 md:grid-cols-5 md:gap-[0.78125vw]">
           {filtered.map((work) => (
