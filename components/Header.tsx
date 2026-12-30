@@ -32,14 +32,14 @@ export default function Header() {
             <Link
               href="/works"
               aria-label="Back to works"
-              className="hidden size-[2.5vw] items-center justify-center md:flex"
+              className="hidden size-[max(36px,2.5vw)] items-center justify-center md:flex"
             >
               <Image
                 src="/assets/icons/close-x.svg"
                 alt=""
                 width={35}
                 height={35}
-                className="w-[1.82292vw] rotate-45"
+                className="w-[max(26px,1.82292vw)] rotate-45"
               />
             </Link>
           )}

@@ -11,7 +11,7 @@ export default function MenuToggle({
       onClick={onToggle}
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
-      className="relative flex size-[8.97436vw] items-center justify-center md:size-[2.5vw]"
+      className="relative flex size-[8.97436vw] items-center justify-center md:size-[max(36px,2.5vw)]"
     >
       {/* = → - → + → one full turn → X, in 1.5s. The timing of each part lives
           in globals.css (.menu-icon). */}

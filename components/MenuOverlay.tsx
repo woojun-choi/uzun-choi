@@ -60,14 +60,14 @@ export default function MenuOverlay({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="-ml-[1.52596vw] flex size-[3.05193vw] items-center justify-center md:ml-0 md:size-[1.30208vw]"
+                  className="-ml-[1.52596vw] flex size-[3.05193vw] items-center justify-center shrink-0 md:ml-0 md:size-[max(16px,1.30208vw)]"
                 >
                   <Image
                     src="/assets/icons/ig.svg"
                     alt=""
                     width={16}
                     height={16}
-                    className="size-[3.05193vw] md:size-4"
+                    className="size-[3.05193vw] max-w-none shrink-0 md:size-[max(14px,0.83333vw)]"
                   />
                 </a>
                 <p className="text-[3.3681vw] font-bold uppercase text-white whitespace-nowrap md:text-[0.83333vw]">
