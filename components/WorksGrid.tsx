@@ -37,16 +37,22 @@ const hoverVideo = (work: WorkMeta) =>
 
 type Tag = WorkCategory | "ALL";
 
-/** Desktop category list. Folded, it shows only the current category; pointing
-    at it drops the rest down from behind that label. Everything moves by
-    transform from the first row, so the grid beside it never shifts. */
+// Always on show; the others appear between them on hover.
+const PINNED_TAGS = new Set<Tag>(["ALL", "photo", "design", "dev"]);
+
+/** Desktop category list. Folded, it shows PINNED_TAGS (plus the current
+    category, if it isn't one of them); pointing at it spreads those apart and
+    the rest slide out from behind the label above. Everything moves by
+    transform, so the grid beside it never shifts. */
 function CategoryNav({ active, onSelect }: { active: Tag; onSelect: (tag: Tag) => void }) {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
+  const openedAt = useRef(0);
 
-  const show = () => {
+  const show = (at: number) => {
     window.clearTimeout(closeTimer.current);
+    if (!open) openedAt.current = at;
     setOpen(true);
   };
   // A short grace period, so brushing past the edge doesn't fold it.
@@ -67,21 +73,35 @@ function CategoryNav({ active, onSelect }: { active: Tag; onSelect: (tag: Tag) =
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
+  const isPinned = (tag: Tag) => PINNED_TAGS.has(tag) || tag === active;
+  const foldedCount = TAGS.filter((t) => isPinned(t.value)).length;
+  // Folded row: a hidden label waits behind the last shown one above it.
+  const foldedRow = (i: number) =>
+    TAGS.slice(0, i + 1).filter((t) => isPinned(t.value)).length - 1;
+
+  const foldedTagAt = (clientY: number): Tag | undefined => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const rowHeight = parseFloat(getComputedStyle(nav).fontSize) * 1.2;
+    const row = Math.floor((clientY - nav.getBoundingClientRect().top) / rowHeight);
+    return TAGS.filter((t) => isPinned(t.value))[row]?.value;
+  };
+
   return (
     <nav
       ref={navRef}
       aria-label="Categories"
-      onPointerEnter={(e) => e.pointerType === "mouse" && show()}
+      onPointerEnter={(e) => e.pointerType === "mouse" && show(e.timeStamp)}
       onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
-      onFocus={(e) => e.target.matches(":focus-visible") && show()}
+      onFocus={(e) => e.target.matches(":focus-visible") && show(e.timeStamp)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && hideSoon()}
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      style={{ height: open ? `${TAGS.length * 1.2 - 0.2}em` : "1em" }}
+      style={{ height: `${(open ? TAGS.length : foldedCount) * 1.2 - 0.2}em` }}
       className="hidden md:sticky md:top-[8.85417vw] md:z-10 md:mr-[-2.447917vw] md:block md:w-[19.27083vw] md:shrink-0 md:text-[min(5.20833vw,calc((100vh-10vw)/8.2))] md:leading-none md:font-black"
     >
       {TAGS.map((tag, i) => {
         const current = active === tag.value;
-        const shown = open || current;
+        const shown = open || isPinned(tag.value);
         return (
           <button
             key={tag.value}
@@ -89,20 +109,26 @@ function CategoryNav({ active, onSelect }: { active: Tag; onSelect: (tag: Tag) =
             aria-pressed={current}
             onClick={(e) => {
               // First tap on touch only unfolds; a mouse has unfolded it already.
-              if (!open) return show();
-              onSelect(tag.value);
+              if (!open) return show(e.timeStamp);
+              // Labels slide as the list unfolds. A click made while they do was
+              // aimed at the folded row, not at whatever has just moved there.
+              const aimed =
+                e.detail > 0 && e.timeStamp - openedAt.current < 450
+                  ? foldedTagAt(e.clientY)
+                  : undefined;
+              onSelect(aimed ?? tag.value);
               if ((e.nativeEvent as PointerEvent).pointerType === "touch") setOpen(false);
             }}
             style={{
               // Focusable at once when unfolding; hidden only after folding ends.
               transitionProperty: open ? "translate, opacity" : "translate, opacity, visibility",
-              translate: `0 ${open ? i * 1.2 : 0}em`,
+              translate: `0 ${(open ? i : foldedRow(i)) * 1.2}em`,
               transitionDelay: `${open ? i * 22 : (TAGS.length - 1 - i) * 14}ms`,
               transitionDuration: open ? "620ms" : "440ms",
             }}
             className={`absolute top-0 left-0 text-left whitespace-nowrap ease-[cubic-bezier(0.32,0,0,1)] motion-reduce:!duration-0 motion-reduce:!delay-0 ${
               shown ? "visible opacity-100" : "invisible opacity-0"
-            } ${current ? "z-10" : ""}`}
+            } ${isPinned(tag.value) ? "z-10" : ""}`}
           >
             {/* Own element: hovering must not wait for the unfolding delay above. */}
             <span
